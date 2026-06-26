@@ -1,0 +1,18 @@
+<p>Connexion utilisateur</p>
+<section class="Connexion">
+            <div class="interface-connexion">
+                <h2>Connexion</h2>
+                <p>Pour avoir accès aux informations, merci de vous connecter.</p>
+                <form class="connexion-form">
+                    <input type="mail" name="userMail" [(ngModel)]="userMail" required >
+                    
+                    <input name="userPass"  [(ngModel)]="userPass" required>
+                        <!-- @if (userPass.invalid && userPass.touched) {
+                    <div>
+                    Champ requis
+                    </div>
+                } -->
+                    <button (click)="action()">Connexion</button>
+                </form>
+            </div>
+</section>
