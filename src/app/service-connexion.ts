@@ -1,16 +1,19 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Service } from '@angular/core';
+import { Injectable } from '@angular/core';
+import { ConnexionUser } from './connexion-user/connexion-user';
 
-@Service()
+@Injectable({
+  providedIn: 'root',
+})
 export class ServiceConnexion {
 
-    private http = inject(HttpClient)
+    constructor(private http: HttpClient){};
 
     url : string = `http://localhost:3000/api/users/login`;
 
 
-    login(mail: string, pass: string) {
-        return this.http.post(this.url, { mail, pass });
+    login(email: string, pass: string) {
+        return this.http.post(this.url, { email, pass });
     }
 }
 

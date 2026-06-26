@@ -1,5 +1,9 @@
 <h2>Liste de taches</h2>
+
+<div class ='task'>
+  
 @for(task of tasks; track task.id) {
+  <div class ='task'>
    <input
         type="checkbox"
         [(ngModel)]="task.done"
@@ -11,10 +15,13 @@
     <input [(ngModel)]="task.name">
   }
   <button (click)="deleteTask(task.id)">Supprimer</button>
+  </div>
   <br>
 }
+</div>
 
 <h2>Ajouter une nouvelle tache</h2>
+<div class ='addTask'>
 <input [(ngModel)]="addedTask"/>
 
 <button  (click)="addTask()">Ajouter une taches</button>
@@ -26,3 +33,5 @@
 <button id="incrementeVariable"(click)="userService.incrementeVariable()">incrementer ma viariable</button>
 
 <button (click)="load()">click</button>
+
+</div>

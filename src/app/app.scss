@@ -1,0 +1,78 @@
+// Variables
+$primary: #3b82f6;
+$secondary: #60a5fa;
+$background: #eef4fb;
+$text: #2d3748;
+$text-light: #64748b;
+$white: #ffffff;
+
+$shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+$radius: 12px;
+
+:host {
+    display: block;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #eef4fb, #dceaf9);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+
+    background: white;
+    padding: 1rem 2rem;
+    box-shadow: shadow;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    a {
+        position: relative;
+        text-decoration: none;
+        color: $text;
+        font-size: 1rem;
+        font-weight: 600;
+        padding: 0.8rem 1.4rem;
+        border-radius: radius;
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: primary;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        &.active {
+            background: primary;
+            color: white;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: 15%;
+            bottom: 8px;
+            width: 70%;
+            height: 2px;
+            background: transparent;
+            transition: 0.3s;
+        }
+
+        &:hover::after {
+            background: white;
+        }
+    }
+}
+
+hr {
+    display: none;
+}
+
+router-outlet {
+    display: block;
+    padding: 2rem;
+}

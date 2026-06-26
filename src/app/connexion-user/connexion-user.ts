@@ -10,7 +10,7 @@ import { ServiceConnexion } from '../service-connexion';
   styleUrl: './connexion-user.scss',
 })
 export class ConnexionUser {
-  userMail: string = '';
+  userEmail: string = '';
   userPass: string = '';
 
   // INJECTION service 
@@ -19,7 +19,7 @@ export class ConnexionUser {
   action() {
     // récup la requete
     this.serviceConnexion
-    .login(this.userMail,this.userPass)
+    .login(this.userEmail,this.userPass)
     .subscribe({
       next: users => console.log(users),
       error: err => console.error(err)
